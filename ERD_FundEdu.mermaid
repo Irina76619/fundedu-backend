@@ -1,0 +1,44 @@
+erDiagram
+    USUARIO ||--o{ USUARIO_PROYECTO : "asignado_a"
+    PROYECTO ||--o{ USUARIO_PROYECTO : "contiene"
+    USUARIO ||--o{ COMENTARIO : "escribe"
+    PROYECTO ||--o{ COMENTARIO : "tiene"
+
+    USUARIO {
+        bigint id PK
+        varchar nombre
+        varchar email UK
+        varchar password
+        enum rol "ADMIN, MIEMBRO"
+        varchar foto_url
+        boolean activo
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROYECTO {
+        bigint id PK
+        varchar nombre
+        text descripcion
+        enum estado "PENDIENTE, EN_PROGRESO, COMPLETADO"
+        date fecha_inicio
+        date fecha_fin
+        bigint creado_por FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USUARIO_PROYECTO {
+        bigint id PK
+        bigint usuario_id FK
+        bigint proyecto_id FK
+        timestamp asignado_en
+    }
+
+    COMENTARIO {
+        bigint id PK
+        bigint proyecto_id FK
+        bigint usuario_id FK
+        text contenido
+        timestamp created_at
+    }
