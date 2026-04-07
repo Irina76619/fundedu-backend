@@ -76,10 +76,6 @@ out/
 # Mac
 .DS_Store
 
-# Application properties with sensitive data
-# (Uncomment if you want to ignore application.properties)
-# application.properties
-# application-*.properties
 
 # Environment variables
 .env
@@ -104,6 +100,5 @@ yarn-error.log*
 *.tmp
 *.temp
 *~
-application.properties
-src/main/resources/application.properties
+application-local.properties
 *.env
