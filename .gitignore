@@ -100,5 +100,5 @@ yarn-error.log*
 *.tmp
 *.temp
 *~
-src/application-local.properties
+src/main/resources/application-local.properties
 *.env
