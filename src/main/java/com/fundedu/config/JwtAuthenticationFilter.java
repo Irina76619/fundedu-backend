@@ -24,6 +24,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UsuarioService usuarioService;
 
+    /**
+     * Las peticiones OPTIONS son preflights de CORS — el navegador las envía
+     * automáticamente antes de POST/PUT/DELETE con headers personalizados.
+     * Nunca llevan token, así que las dejamos pasar sin tocarlas.
+     * Spring Security ya las tiene como permitAll() en el SecurityFilterChain,
+     * pero este método evita que el filtro las intercepte antes de llegar ahí.
+     */
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getMethod().equalsIgnoreCase("OPTIONS");
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
