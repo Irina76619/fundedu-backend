@@ -10,3 +10,5 @@ services:
     envVars:
       - key: JAVA_VERSION
         value: 21
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx400m -Xss512k"
