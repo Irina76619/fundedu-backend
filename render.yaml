@@ -3,8 +3,10 @@ services:
     name: fundedu-backend
     runtime: java
     plan: free
-    buildCommand: "./mvnw clean package -DskipTests"
-    startCommand: "java -Xmx400m -Xss512k -jar target/*.jar"
+    region: oregon
+    branch: main
+    buildCommand: chmod +x mvnw && ./mvnw clean package -DskipTests
+    startCommand: java -jar target/*.jar
     envVars:
       - key: JAVA_VERSION
         value: 21
