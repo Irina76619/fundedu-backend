@@ -1,14 +1,10 @@
 services:
   - type: web
     name: fundedu-backend
-    runtime: java
     plan: free
     region: oregon
     branch: main
-    buildCommand: chmod +x mvnw && ./mvnw clean package -DskipTests
-    startCommand: java -jar target/*.jar
+    dockerfilePath: ./Dockerfile
     envVars:
-      - key: JAVA_VERSION
-        value: 21
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx400m -Xss512k"
