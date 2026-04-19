@@ -4,7 +4,6 @@ services:
     plan: free
     region: oregon
     branch: main
-    runtime: docker
     dockerfilePath: ./Dockerfile
     envVars:
       - key: JAVA_TOOL_OPTIONS
